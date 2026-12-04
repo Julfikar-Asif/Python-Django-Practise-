@@ -6,11 +6,18 @@
       <div class="article-metadata">
         <a class="mr-2" href="#">{{ object.author }}</a>
         <small class="text-muted">{{ object.date_posted|date:"F d, Y" }}</small>
+        {% if user.is_authenticated and user == object.author %}
+          <div>
+            <a class="btn btn-outline-secondary btn-sm ml-2" href="{% url 'post-update' object.pk %}">Update</a>
+            <a class="btn btn-outline-danger btn-sm ml-2" href="{% url 'post-delete' object.pk %}">Delete</a>
+          </div>
+        
+        {% endif %}
        </div>
         <h2>{{ object.title }}</h2>
         <p class="article-content">{{ object.content|slice:":200" }}...</p>
     </div>
- </article>
+ </article> 
         {% comment %} <h1>{{ post.title }}</h1>  <!--double curly braces are used to display the value of the variable. -->
         <p>By {{ post.author }} on {{ post.date_posted }} </p>
         <p>{{ post.content }}</p> {% endcomment %}
